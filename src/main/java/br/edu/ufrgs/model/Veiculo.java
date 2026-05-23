@@ -1,41 +1,50 @@
 package br.edu.ufrgs.model;
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
+
 
 public class Veiculo {
     private Placa placa;   //deve ser no molde ABC-1234
-    private TipoVeiculo tipo;    //carro ou moto apenas
-    private LocalDate data_entrada; // ja entende e calcula com 2026-03-23
-    private LocalTime hora_entrada; // entende e calcula 14:00:00
+    private TipoVeiculo tipo;    //Valor ja convertido pra tipoveiculo na hora da criação do objeto
+    private LocalDateTime momentoEntrada;
     private String modelo; 
+    private String descricao;
 
 
-    public Veiculo(Placa placa, String tipoString, LocalDate data_entrada, LocalTime hora_entrada, String modelo){
+    public Veiculo(Placa placa, TipoVeiculo tipo, LocalDateTime momentoEntrada, String modelo, String descricao){
         this.placa = placa;
-        //aqui, ao mesmo tempo que cria o objeto Veiculo, ja verifica se a string de tipo equivale a um dos tipos de veículos possíveis, lançando excessão caso não
-        this.tipo = TipoVeiculo.fromString(tipoString);
-        this.data_entrada = data_entrada;
-        this.hora_entrada = hora_entrada;
+        this.tipo = tipo;
+        this.momentoEntrada = momentoEntrada;
         this.modelo = modelo;
+        this.descricao = descricao;
 
-        
-
+    
     }
 
     public Placa getPlaca(){
-            return placa;
+        return placa;
     }
 
-    public LocalDate getDataEntrada(){
-        return data_entrada;
+    public String getTextoPlaca(){
+        return placa.getTexto();
     }
 
-    public LocalTime getHoraEntrada(){
-        return hora_entrada;
+    public LocalDateTime getMomentoEntrada(){
+        return momentoEntrada;
     }
 
+    public String getModelo(){
+        return modelo;
+    }
 
+    public TipoVeiculo getTipoVeiculo(){
+        return tipo;
+    }
 
+    public String getDescricao(){
+        return descricao;
+    }
+
+    //pra fazer esses getters preciso das calculadoras e gerenciador de ticket
 // getDataSaida(), 
 // getHoraSaida(),
 // getDuracao(),
