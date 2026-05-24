@@ -1,9 +1,14 @@
 package br.edu.ufrgs.data;
 
+import br.edu.ufrgs.model.TicketCheckout;
 import java.util.List;
 import java.util.ArrayList;
-import br.edu.ufrgs.model.TicketCheckout;
-import tech.tablesaw.api.*;
+import tech.tablesaw.api.Table;
+import tech.tablesaw.api.StringColumn;
+import tech.tablesaw.api.DateTimeColumn;
+import tech.tablesaw.api.LongColumn;
+import tech.tablesaw.api.DoubleColumn;
+
 
 public class HistoricoRepository {
     private static HistoricoRepository instancia;
