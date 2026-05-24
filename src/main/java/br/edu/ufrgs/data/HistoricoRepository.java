@@ -3,8 +3,6 @@ package br.edu.ufrgs.data;
 import java.util.List;
 import java.util.ArrayList;
 import br.edu.ufrgs.model.TicketCheckout;
-import br.edu.ufrgs.model.Veiculo;
-import br.edu.ufrgs.model.Placa;
 import tech.tablesaw.api.*;
 
 public class HistoricoRepository {
@@ -55,4 +53,7 @@ public class HistoricoRepository {
         return tabela;
     }
 
+    public void limparHistorico(){
+        this.historico.clear();
+    }
 }
