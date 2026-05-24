@@ -82,9 +82,8 @@ public class EstacionamentoRepository {
                 String placaStr = linha.getString("placa");
                 String tipo = linha.getString("tipo");
                 String descricao = linha.getString("descricao");
-                String entradaStr = linha.getString("entrada");
+                LocalDateTime momentoEntrada = linha.getDateTime("entrada");
 
-                LocalDateTime momentoEntrada = LocalDateTime.parse(entradaStr);
                 Placa placa = new Placa(placaStr);
 
                 Veiculo veiculo = new Veiculo(
@@ -100,7 +99,9 @@ public class EstacionamentoRepository {
             this.patio.putAll(patioTemp);
 
         } catch (Exception e) {
-            throw new RuntimeException("Falha ao ler dados da tabela.", e);
+            e.printStackTrace();
+
+            throw new RuntimeException("Falha ao ler dados da tabela: " + e.getMessage());
         }
     }
 }
