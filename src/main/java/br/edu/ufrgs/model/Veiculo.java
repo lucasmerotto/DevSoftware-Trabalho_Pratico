@@ -1,54 +1,53 @@
 package br.edu.ufrgs.model;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
+
 
 public class Veiculo {
     private Placa placa;   //deve ser no molde ABC-1234
-    private TipoVeiculo tipo;    //carro ou moto apenas
-    private String descricao;
+    private TipoVeiculo tipo;    //Valor ja convertido pra tipoveiculo na hora da criação do objeto
     private LocalDateTime momentoEntrada;
+    private String modelo; 
+    private String descricao;
 
-    // troquei pra LocalDateTime ao inves de separar pq no exemplo de csv de entrada que a sora ta nesse formato, qlqr coisa é mt fácil voltar pro q tava
-    //private LocalDate data_entrada; // ja entende e calcula com 2026-03-23
-    //private LocalTime hora_entrada; // entende e calcula 14:00:00
 
-    public Veiculo(Placa placa, String tipoString, LocalDateTime momentoEntrada, String descricao){
+    public Veiculo(Placa placa, TipoVeiculo tipo, LocalDateTime momentoEntrada, String modelo, String descricao){
         this.placa = placa;
-        this.tipo = TipoVeiculo.fromString(tipoString);
+        this.tipo = tipo;
         this.momentoEntrada = momentoEntrada;
+        this.modelo = modelo;
         this.descricao = descricao;
 
+    
     }
 
     public Placa getPlaca(){
-            return placa;
+        return placa;
     }
 
-    public String getTextoPlaca() {
-        return this.placa.getTexto();
+    public String getTextoPlaca(){
+        return placa.getTexto();
     }
 
     public LocalDateTime getMomentoEntrada(){
         return momentoEntrada;
     }
 
-    public TipoVeiculo getTipo() {
+    public String getModelo(){
+        return modelo;
+    }
+
+    public TipoVeiculo getTipoVeiculo(){
         return tipo;
     }
 
-    public String getDescricao() {
+    public String getDescricao(){
         return descricao;
     }
 
-    /*
-    public LocalDate getDataEntrada(){
-        return data_entrada;
-    }
-
-    public LocalTime getHoraEntrada(){
-        return hora_entrada;
-    }
-    */
+    //pra fazer esses getters preciso das calculadoras e gerenciador de ticket
+// getDataSaida(), 
+// getHoraSaida(),
+// getDuracao(),
+// getPreco() 
 
 }
