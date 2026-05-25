@@ -31,6 +31,12 @@ public class HistoricoRepository {
         this.historico.add(novoTicket);
     }
 
+    //conta quantos tickets tem na lista
+    //facilitador para os testes
+    public int getSize(){
+        return this.historico.size();
+    }
+
     //transforma lista de tickets (historico) para uma table, a ser utilizada pelo
     //servlet que transformará a table em csv e enviará pro webapp
     public Table ticketParaTable(){
