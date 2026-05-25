@@ -76,6 +76,10 @@ public class EstacionamentoRepository {
         }
         Map<String, Veiculo> patioTemp = new ConcurrentHashMap<>();
 
+        if (est.rowCount() > CAPACIDADE_MAXIMA)
+            throw new RuntimeException("Falha no upload: O arquivo contém " + est.rowCount() +
+                    " veículos, mas a capacidade máxima é de " + CAPACIDADE_MAXIMA + " vagas.");
+
         try {
             // lê a Table e vai adicionando veículo por veículo em um HashMap temporário (caso dê erro não estraga o HashMap certo)
             for (Row linha : est) {
