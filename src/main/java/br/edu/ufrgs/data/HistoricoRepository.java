@@ -43,7 +43,6 @@ public class HistoricoRepository {
         DoubleColumn colunaValorPago = DoubleColumn.create("valor_pago");
 
         //percorre a lista de TicketCheckouts e preenche as colunas
-        //transformar os valores em strings?
         for(TicketCheckout ticket : this.historico){
             colunaPlaca.append(ticket.getVeiculo().getPlaca().getTexto());
             colunaHorarioEntrada.append(ticket.getVeiculo().getMomentoEntrada());
