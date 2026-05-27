@@ -1,6 +1,6 @@
 package br.edu.ufrgs.logic;
 
-import br.edu.ufrgs.data.layer.EstacionamentoRepository;
+import br.edu.ufrgs.data.EstacionamentoRepository;
 
 public class VerificaLotacao {
     private EstacionamentoRepository estacionamentoRepo;
@@ -11,8 +11,8 @@ public class VerificaLotacao {
 
 
     private boolean hasVaga(){
-        if (estacionamentoRepo.getNumeroVeiculos() < estacionamentoRepo.getCapacidade()) return True;
-        return False;
+        if (estacionamentoRepo.getNumeroVeiculos() < estacionamentoRepo.getCapacidade()) return true;
+        return false;
     }
 
     public void validaEntrada(){
