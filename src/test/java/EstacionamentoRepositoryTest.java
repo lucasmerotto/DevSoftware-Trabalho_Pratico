@@ -1,5 +1,6 @@
 import br.edu.ufrgs.data.layer.EstacionamentoRepository;
 import br.edu.ufrgs.model.Placa;
+import br.edu.ufrgs.model.TipoVeiculo;
 import br.edu.ufrgs.model.Veiculo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ public class EstacionamentoRepositoryTest {
         placaTeste = new Placa("ABC-1234");
         veiculoTeste = new Veiculo(
                 placaTeste,
-                "CARRO",
+                TipoVeiculo.CARRO,
                 LocalDateTime.now(),
                 "Veiculo de teste"
         );
@@ -70,7 +71,7 @@ public class EstacionamentoRepositoryTest {
     @Test
     void testRegistrarEntradaComPlacaNull() {
         // Veiculo sem placa
-        Veiculo veiculoInvalido = new Veiculo(null, "MOTO", LocalDateTime.now(), "Sem placa");
+        Veiculo veiculoInvalido = new Veiculo(null, TipoVeiculo.MOTO, LocalDateTime.now(), "Sem placa");
 
         repositorio.registrarEntrada(veiculoInvalido);
 

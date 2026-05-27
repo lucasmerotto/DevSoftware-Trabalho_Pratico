@@ -4,7 +4,7 @@ public enum TipoVeiculo {
     CARRO,
     MOTO;
 
-    public TipoVeiculo fromString(String veiculo){
+    static public TipoVeiculo fromString(String veiculo){
         
         if(veiculo.equalsIgnoreCase("carro")){
             return CARRO;
