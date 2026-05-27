@@ -25,7 +25,7 @@ public class HistoricoRepositoryTest {
         repositorio.limparHistorico();
 
         placaTeste = new Placa("ABC-1234");
-        veiculoTeste = new Veiculo(placaTeste, "CARRO", null, "Veiculo de teste");
+        veiculoTeste = new Veiculo(placaTeste, TipoVeiculo.CARRO, null, "Veiculo de teste");
         ticketTeste = new TicketCheckout(agora, 30, 20, veiculoTeste);
     }
 

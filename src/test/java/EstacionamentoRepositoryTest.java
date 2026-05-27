@@ -1,4 +1,4 @@
-import br.edu.ufrgs.data.layer.EstacionamentoRepository;
+import br.edu.ufrgs.data.EstacionamentoRepository;
 import br.edu.ufrgs.model.Placa;
 import br.edu.ufrgs.model.TipoVeiculo;
 import br.edu.ufrgs.model.Veiculo;
