@@ -14,7 +14,7 @@ public class HistoricoRepositoryTest {
     private TicketCheckout ticketTeste;
     private Veiculo veiculoTeste;
     private Placa placaTeste;
-    LocalDateTime agora = LocalDateTime.now();
+    LocalDateTime agora = LocalDateTime.now().withNano(0); //estava dando erro nos testes, pois o tablesaw guarda até .000, não mais do que isso 
 
     @BeforeEach
     void setUp(){
@@ -93,7 +93,7 @@ public class HistoricoRepositoryTest {
     
         //valor da coluna "saida" na linha 0
         LocalDateTime saidaNaTabela = tabela.dateTimeColumn("saida").get(0);
-        assertEquals(agora, saidaNaTabela, "A saida deveria ser null");
+        assertEquals(agora, saidaNaTabela);
 
         //duração em minutos na linha 0
         long duracaoNaTabela = tabela.longColumn("duracao_minutos").get(0);
