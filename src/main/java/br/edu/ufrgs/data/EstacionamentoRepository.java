@@ -1,6 +1,7 @@
 package br.edu.ufrgs.data;
 
 import br.edu.ufrgs.model.Placa;
+import br.edu.ufrgs.model.TipoVeiculo;
 import br.edu.ufrgs.model.Veiculo;
 import tech.tablesaw.api.Row;
 import tech.tablesaw.api.Table;
@@ -80,12 +81,13 @@ public class EstacionamentoRepository {
             // lê a Table e vai adicionando veículo por veículo em um HashMap temporário (caso dê erro não estraga o HashMap certo)
             for (Row linha : est) {
                 String placaStr = linha.getString("placa");
-                String tipo = linha.getString("tipo");
+                String tipoStr = linha.getString("tipo");
                 String descricao = linha.getString("descricao");
                 String entradaStr = linha.getString("entrada");
 
                 LocalDateTime momentoEntrada = LocalDateTime.parse(entradaStr);
                 Placa placa = new Placa(placaStr);
+                TipoVeiculo tipo = TipoVeiculo.fromString(tipoStr);
 
                 Veiculo veiculo = new Veiculo(
                         placa,
