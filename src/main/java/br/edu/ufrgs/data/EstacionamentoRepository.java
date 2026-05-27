@@ -1,4 +1,4 @@
-package br.edu.ufrgs.data.layer;
+package br.edu.ufrgs.data;
 
 import br.edu.ufrgs.model.Placa;
 import br.edu.ufrgs.model.Veiculo;
