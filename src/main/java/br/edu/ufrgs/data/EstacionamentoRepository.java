@@ -73,7 +73,7 @@ public class EstacionamentoRepository {
 
     public void carregarEstacionamento(Table est) {
         if (est == null || est.isEmpty()) {
-            return;
+            throw new IllegalArgumentException("A tabela de dados não pode ser nula ou vazia.");
         }
         Map<String, Veiculo> patioTemp = new ConcurrentHashMap<>();
 

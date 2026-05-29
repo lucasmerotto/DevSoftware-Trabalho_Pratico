@@ -1,5 +1,6 @@
 package br.edu.ufrgs.controller;
-import br.edu.ufrgs.data.layer.EstacionamentoRepository;
+import br.edu.ufrgs.data.EstacionamentoRepository;
+import br.edu.ufrgs.data.HistoricoRepository;
 import br.edu.ufrgs.util.CsvUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -17,8 +18,7 @@ import java.io.InputStream;
 @WebServlet("/upload-arquivo")
 public class UploadArquivoServlet extends HttpServlet {
     private final EstacionamentoRepository estacionamentoRepo = EstacionamentoRepository.getInstancia();
-    //private final HistoricoRepository historicoRepo = HistoricoRepository.getInstancia();
-    // eu não tenho o HistoricoRepository enquando faço isso, descomentar quando houver um merge
+    private final HistoricoRepository historicoRepo = HistoricoRepository.getInstancia();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -35,8 +35,7 @@ public class UploadArquivoServlet extends HttpServlet {
 
             Table tabelaDados = CsvUtil.ArquivoParaTabela(fluxoArquivo);
             this.estacionamentoRepo.carregarEstacionamento(tabelaDados);
-            // Descomentar quando tiver o historico
-            //this.historicoRepo.limparHistorico();
+            this.historicoRepo.limparHistorico();
 
             request.setAttribute("mensagemSucesso", "Estacionamento carregado com sucesso");
         } catch (RuntimeException e) {
