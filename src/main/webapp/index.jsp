@@ -125,8 +125,18 @@
     <p class="text-xs text-on-surface-variant mb-4 text-pretty">
         Importe registros de veículos que já estão estacionados (.csv).
     </p>
+    <% if (request.getAttribute("mensagemErro") != null) { %>
+        <div class="mt-4 p-3 bg-red-100 text-red-700 text-sm rounded-lg border border-red-200">
+            <%= request.getAttribute("mensagemErro") %>
+        </div>
+    <% } %>
 
-    <form action="estac" method="post" enctype="multipart/form-data" class="flex flex-col flex-grow">       <!--para receber o arquivo-->
+    <% if (request.getAttribute("mensagemSucesso") != null) { %>
+        <div class="mt-4 p-3 bg-green-100 text-green-700 text-sm rounded-lg border border-green-200">
+            <%= request.getAttribute("mensagemSucesso") %>
+        </div>
+    <% } %>
+    <form action="upload-arquivo" method="post" enctype="multipart/form-data" class="flex flex-col flex-grow">       <!--para receber o arquivo-->
         <input type="hidden" name="modo" value="importar"> <label class="border-2 border-dashed border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 bg-surface-bright hover:bg-surface-container transition-colors cursor-pointer group flex-grow">
             <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-2xl">cloud_upload</span>
             <span class="text-[10px] font-medium text-on-surface-variant text-center">Selecionar arquivo CSV</span>

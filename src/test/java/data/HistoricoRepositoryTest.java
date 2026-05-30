@@ -1,3 +1,5 @@
+package data;
+
 import br.edu.ufrgs.data.HistoricoRepository;
 import br.edu.ufrgs.model.*;
 
