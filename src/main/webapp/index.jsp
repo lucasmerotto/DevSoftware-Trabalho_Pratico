@@ -327,8 +327,8 @@ function selecionarTipo(tipo) {
             </div>
         </div>
         
-        <form action="processa" method="get">
-            <input type="hidden" name="modo" value="exportar"> <button type="submit" class="bg-tertiary-container text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-tertiary transition-colors shadow-sm whitespace-nowrap">
+        <form action="listarHistorico" method="get">
+            <button type="submit" class="bg-tertiary-container text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-tertiary transition-colors shadow-sm whitespace-nowrap">
                 <span class="material-symbols-outlined text-sm">download</span>
                 Exportar Histórico
             </button>
