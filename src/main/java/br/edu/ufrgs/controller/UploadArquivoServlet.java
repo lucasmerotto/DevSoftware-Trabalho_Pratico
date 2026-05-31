@@ -34,8 +34,8 @@ public class UploadArquivoServlet extends HttpServlet {
         try (InputStream fluxoArquivo = arquivoPart.getInputStream()) {
 
             Table tabelaDados = CsvUtil.ArquivoParaTabela(fluxoArquivo);
-            this.estacionamentoRepo.carregarEstacionamento(tabelaDados);
-            this.historicoRepo.limparHistorico();
+            estacionamentoRepo.carregarEstacionamento(tabelaDados);
+            historicoRepo.limparHistorico();
 
             request.setAttribute("mensagemSucesso", "Estacionamento carregado com sucesso");
         } catch (RuntimeException e) {
