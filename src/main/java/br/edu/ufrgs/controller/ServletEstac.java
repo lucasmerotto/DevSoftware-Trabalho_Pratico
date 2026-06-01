@@ -1,6 +1,6 @@
 package br.edu.ufrgs.controller;
 
-import br.edu.ufrgs.model.Veiculo;  // Importação do Model
+import br.edu.ufrgs.model.Veiculo;  
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
