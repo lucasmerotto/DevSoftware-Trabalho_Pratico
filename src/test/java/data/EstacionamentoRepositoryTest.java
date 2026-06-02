@@ -38,6 +38,7 @@ public class EstacionamentoRepositoryTest {
     // testes triviais de sucesso
     @Test
     void testRegistrarEntradaComSucesso() {
+        // Act
         repositorio.registrarEntrada(veiculoTeste);
 
         assertEquals(1, repositorio.getNumeroVeiculos());
@@ -47,7 +48,7 @@ public class EstacionamentoRepositoryTest {
     @Test
     void testBuscarPorPlacaComSucesso() {
         repositorio.registrarEntrada(veiculoTeste);
-
+        //Act
         Veiculo encontrado = repositorio.buscarPorPlaca(placaTeste);
 
         assertNotNull(encontrado);
@@ -57,7 +58,7 @@ public class EstacionamentoRepositoryTest {
     @Test
     void testRemoverVeiculoComSucesso() {
         repositorio.registrarEntrada(veiculoTeste);
-
+        // Act
         Veiculo removido = repositorio.removerVeiculo(placaTeste);
 
         assertNotNull(removido);
@@ -69,6 +70,7 @@ public class EstacionamentoRepositoryTest {
 
     @Test
     void testRegistrarEntradaComVeiculoNull() {
+        // Act
         repositorio.registrarEntrada(null);
         assertEquals(0, repositorio.getNumeroVeiculos(), "Não deve registrar um veículo nulo.");
     }
@@ -77,7 +79,7 @@ public class EstacionamentoRepositoryTest {
     void testRegistrarEntradaComPlacaNull() {
         // Veiculo sem placa
         Veiculo veiculoInvalido = new Veiculo(null, TipoVeiculo.MOTO, LocalDateTime.now(), "Sem placa");
-
+        // Act
         repositorio.registrarEntrada(veiculoInvalido);
 
         assertEquals(0, repositorio.getNumeroVeiculos(), "Não deve registrar quando a placa é nula");
@@ -86,6 +88,7 @@ public class EstacionamentoRepositoryTest {
     @Test
     void testBuscarPorPlacaInexistente() {
         Placa placaFantasma = new Placa("XYZ-9999");
+        //Act
         Veiculo encontrado = repositorio.buscarPorPlaca(placaFantasma);
 
         assertNull(encontrado); // Não pode encontrar ninguém
@@ -93,6 +96,7 @@ public class EstacionamentoRepositoryTest {
 
     @Test
     void testBuscarPorPlacaNull() {
+        // Act
         Veiculo encontrado = repositorio.buscarPorPlaca(null);
         assertNull(encontrado); // Não pode encontrar ninguém
     }
@@ -100,6 +104,7 @@ public class EstacionamentoRepositoryTest {
     @Test
     void testRemoverVeiculoInexistente() {
         Placa placaFantasma = new Placa("XYZ-9999");
+        // Act
         Veiculo removido = repositorio.removerVeiculo(placaFantasma);
 
         assertNull(removido); //Porque não removeu nenhum veículo
@@ -108,6 +113,7 @@ public class EstacionamentoRepositoryTest {
 
     @Test
     void testRemoverVeiculoNull() {
+        // Act
         Veiculo removido = repositorio.removerVeiculo(null);
         assertNull(removido); // Não pode remover ninguém
     }
@@ -123,11 +129,12 @@ public class EstacionamentoRepositoryTest {
                         LocalDateTime.of(2026, 3, 23, 14, 0),
                         LocalDateTime.of(2026, 3, 23, 15, 30))
         );
+
+        // Act
         repositorio.carregarEstacionamento(tabelaValida);
 
         Placa placaSucesso = new Placa("ABC-2222");
         Veiculo carro = repositorio.buscarPorPlaca(placaSucesso);
-
         assertEquals(2, repositorio.getNumeroVeiculos(), "O repositório deveria conter exatamente 2 veículos.");
         assertNotNull(carro);
         assertEquals(TipoVeiculo.CARRO, carro.getTipoVeiculo());
@@ -160,7 +167,7 @@ public class EstacionamentoRepositoryTest {
         assertTrue(excecao.getMessage().contains("capacidade máxima"),
                 "O erro deve ser sobre a capacidade.");
 
-        // Garantir que a memória não foi afetada
+        // Garantir que o estacionamento não mudou
         assertEquals(0, repositorio.getNumeroVeiculos(), "Estacionamento deve continuar vazio pois o upload foi abortado.");
     }
 
