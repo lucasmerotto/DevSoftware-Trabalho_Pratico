@@ -27,8 +27,8 @@ public class HistoricoRepositoryTest {
         repositorio.limparHistorico();
 
         placaTeste = new Placa("ABC-1234");
-        veiculoTeste = new Veiculo(placaTeste, TipoVeiculo.CARRO, null, "Veiculo de teste");
-        ticketTeste = new TicketCheckout(agora, 30, 20, veiculoTeste);
+        veiculoTeste = new Veiculo(placaTeste, TipoVeiculo.CARRO, agora.minusMinutes(30), "Veiculo de teste");
+        ticketTeste = new TicketCheckout(agora, veiculoTeste);
     }
 
     //testar o getSize
@@ -91,7 +91,7 @@ public class HistoricoRepositoryTest {
 
         //valor da coluna "entrada" na linha 0
         LocalDateTime entradaNaTabela = tabela.dateTimeColumn("entrada").get(0);
-        assertEquals(null, entradaNaTabela, "A entrada deveria ser null");
+        assertEquals(agora.minusMinutes(30), entradaNaTabela, "A entrada deveria ser o momento de entrada");
     
         //valor da coluna "saida" na linha 0
         LocalDateTime saidaNaTabela = tabela.dateTimeColumn("saida").get(0);
@@ -103,6 +103,6 @@ public class HistoricoRepositoryTest {
 
         //valor da coluna "valor_pago" na linha 0
         double valorNaTabela = tabela.doubleColumn("valor_pago").get(0);
-        assertEquals(20.0, valorNaTabela, 0.001, "O valor pago na tabela deveria ser 20.0.");
+        assertEquals(10.0, valorNaTabela, 0.001, "O valor pago na tabela deveria ser 10.0.");
     }
 }

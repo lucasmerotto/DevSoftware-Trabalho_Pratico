@@ -1,4 +1,7 @@
 package br.edu.ufrgs.model;
+
+import br.edu.ufrgs.logic.CalculadoraPreco;
+import br.edu.ufrgs.logic.CalculadoraTempo;
 import java.time.LocalDateTime;
 
 
@@ -8,12 +11,17 @@ public class TicketCheckout {
     private double valorPago; //calculado pela CalculadoraPreco
     private Veiculo veiculo;
 
-    public TicketCheckout(LocalDateTime momentoSaida, long duracaoEmMinutos, double valorPago, Veiculo veiculo){
+    public TicketCheckout(LocalDateTime momentoSaida, Veiculo veiculo){
         this.momentoSaida = momentoSaida;
-        this.duracaoEmMinutos = duracaoEmMinutos;
-        this.valorPago = valorPago;
         this.veiculo = veiculo;
+        
+        CalculadoraTempo calculadoraTempo = new CalculadoraTempo();
+        this.duracaoEmMinutos = calculadoraTempo.calculaMinutosPermanencia(veiculo.getMomentoEntrada(), momentoSaida);
+        
+        CalculadoraPreco calculadoraPreco = new CalculadoraPreco();
+        this.valorPago = calculadoraPreco.calculaPreco((int) this.duracaoEmMinutos);
     }
+
 
     public Veiculo getVeiculo(){
         return veiculo;
