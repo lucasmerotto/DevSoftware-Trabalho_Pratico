@@ -21,13 +21,13 @@ public class UploadArquivoServlet extends HttpServlet {
     private final HistoricoRepository historicoRepo = HistoricoRepository.getInstancia();
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         Part arquivoPart = request.getPart("arquivoCsv");
 
         if (arquivoPart == null || arquivoPart.getSize() == 0) {
             request.setAttribute("mensagemErro", "Por favor, selecione um arquivo válido.");
-            request.getRequestDispatcher("/upload.jsp").forward(request, response);
+            request.getRequestDispatcher("/index.jsp").forward(request, response);
             return;
         }
 
