@@ -232,6 +232,13 @@
                                     <input name="horaEntrada" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-lg font-semibold text-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all" type="time" required>
                                 </div>
                             </div>
+                            <div class="space-y-3 md:col-span-2">
+                                                <label class="text-sm font-bold text-slate-600">Descrição do Veículo</label>
+                                                <div class="relative">
+                                                    <input name="descricao" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-lg font-semibold text-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Descrição do veículo" type="text" required>
+                                                    <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">edit_note</span>
+                                                </div>
+                                            </div>
                         </div>
 
                         <div class="flex gap-4 pt-4">
