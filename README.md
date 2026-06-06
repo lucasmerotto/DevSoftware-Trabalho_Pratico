@@ -23,8 +23,8 @@ Parkflow é um sistema web desenvolvido em linguagem Java como trabalho final da
 
 
 # Tecnologias utilizadas:
-- Linguagem: Java
-- Frontend: feito com Tailwind CSS (utilizando componentes e Material Symbols)
+- Linguagem: Java - JDK 17 ou superior
+- Frontend: gerado com Stitch
 - Gerenciador de Dependências: Maven
 - Manipulação de Dados: Biblioteca Tablesaw
 - Suíte de Testes: JUnit 5 e Mockito
@@ -50,3 +50,11 @@ Nas próximas vezes:
 docker compose down
 docker compose build --no-cache
 docker compose up
+
+
+# Como ver a cobertura de testes:
+mvn clean test -Dnet.bytebuddy.experimental=true
+Para não ter problema com a versão do Java
+
+E acessar o arquivo que é criado em:
+target/site/jacoco/index.html
