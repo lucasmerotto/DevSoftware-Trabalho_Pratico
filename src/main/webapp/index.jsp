@@ -268,10 +268,9 @@
                         <h2 class="text-2xl font-bold text-slate-800">Registrar Saída</h2>
                     </div>
 
-                    <form action="processa" method="post" class="space-y-6">
-                        <input type="hidden" name="modo" value="saida"> 
+                    <form action="saida-veiculo" method="post" class="space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                         
+         
                             <div class="space-y-3">
                                 <label class="text-sm font-bold text-slate-600">Placa do Veículo</label>
                                 <div class="relative">
