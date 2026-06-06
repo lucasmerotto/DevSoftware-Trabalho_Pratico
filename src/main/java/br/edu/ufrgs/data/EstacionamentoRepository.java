@@ -1,4 +1,4 @@
-package br.edu.ufrgs.data.layer;
+package br.edu.ufrgs.data;
 
 import br.edu.ufrgs.model.Placa;
 import br.edu.ufrgs.model.TipoVeiculo;
@@ -73,9 +73,13 @@ public class EstacionamentoRepository {
 
     public void carregarEstacionamento(Table est) {
         if (est == null || est.isEmpty()) {
-            return;
+            throw new IllegalArgumentException("A tabela de dados não pode ser nula ou vazia.");
         }
         Map<String, Veiculo> patioTemp = new ConcurrentHashMap<>();
+
+        if (est.rowCount() > CAPACIDADE_MAXIMA)
+            throw new RuntimeException("Falha no upload: O arquivo contém " + est.rowCount() +
+                    " veículos, mas a capacidade máxima é de " + CAPACIDADE_MAXIMA + " vagas.");
 
         try {
             // lê a Table e vai adicionando veículo por veículo em um HashMap temporário (caso dê erro não estraga o HashMap certo)
@@ -83,9 +87,8 @@ public class EstacionamentoRepository {
                 String placaStr = linha.getString("placa");
                 String tipoStr = linha.getString("tipo");
                 String descricao = linha.getString("descricao");
-                String entradaStr = linha.getString("entrada");
+                LocalDateTime momentoEntrada = linha.getDateTime("entrada");
 
-                LocalDateTime momentoEntrada = LocalDateTime.parse(entradaStr);
                 Placa placa = new Placa(placaStr);
                 TipoVeiculo tipo = TipoVeiculo.fromString(tipoStr);
 
@@ -102,7 +105,9 @@ public class EstacionamentoRepository {
             this.patio.putAll(patioTemp);
 
         } catch (Exception e) {
-            throw new RuntimeException("Falha ao ler dados da tabela.", e);
+            e.printStackTrace();
+
+            throw new RuntimeException("Falha ao ler dados da tabela: " + e.getMessage());
         }
     }
 }
