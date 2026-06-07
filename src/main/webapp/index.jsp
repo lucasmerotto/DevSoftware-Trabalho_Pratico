@@ -158,7 +158,7 @@
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="px-6 py-3">
                                         <span class="bg-slate-100 text-slate-800 px-2 py-0.5 rounded font-mono text-xs border border-slate-200">
-                                            <%= v.getPlaca() %> </span>
+                                            <%= v.getTextoPlaca() %> </span>
                                     </td>
                                     <td class="px-6 py-3">
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800">
@@ -275,10 +275,9 @@
                         <h2 class="text-2xl font-bold text-slate-800">Registrar Saída</h2>
                     </div>
 
-                    <form action="processa" method="post" class="space-y-6">
-                        <input type="hidden" name="modo" value="saida"> 
+                    <form action="saida-veiculo" method="post" class="space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                         
+         
                             <div class="space-y-3">
                                 <label class="text-sm font-bold text-slate-600">Placa do Veículo</label>
                                 <div class="relative">
