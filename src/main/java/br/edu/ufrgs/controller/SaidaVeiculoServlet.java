@@ -78,7 +78,8 @@ public class SaidaVeiculoServlet extends HttpServlet {
         List<Veiculo> veiculosAtualizados = EstacionamentoRepository.getInstancia().listarVeiculos();
         
         int totalOcupados = veiculosAtualizados.size();
-        double percentualOcupacao = (totalOcupados / 200.0) * 100;
+        double capacidadeMax = EstacionamentoRepository.getInstancia().getCapacidade();
+        double percentualOcupacao = (totalOcupados / capacidadeMax) * 100;
 
         // Injeta os atributos que os cards do JSP precisam para renderizar o painel e os gráficos
         request.setAttribute("lista_veiculos", veiculosAtualizados); 

@@ -73,13 +73,15 @@
                     Object pAttr = request.getAttribute("percentual");
                     Object oAttr = request.getAttribute("ocupados");
 
+                    int cVal = br.edu.ufrgs.data.EstacionamentoRepository.getInstancia().getCapacidade();
+
                     double pVal = (pAttr != null) ? Double.parseDouble(pAttr.toString()) : 0.0;
                     int oVal = (oAttr != null) ? Integer.parseInt(oAttr.toString()) : 0;
 
                     double circleOffset = 471.2 - (471.2 * (pVal / 100.0));
                 %>
 
-                <section class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col items-center justify-center relative overflow-hidden flex-1 p-4">
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col items-center justify-center relative overflow-hidden p-4">
                     <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
                     <h2 class="text-slate-500 font-semibold text-xs uppercase tracking-wider mb-2 self-start">Ocupação Atual</h2>
                     
@@ -99,13 +101,13 @@
                                 <%= (int)pVal %>%
                             </span>
                             <span class="text-slate-500 text-xs font-medium">
-                                <%= oVal %> / 200 Vagas
+                                <%= oVal %> / <%=cVal%> Vagas
                             </span>
                         </div>
                     </div>
                 </section>
 
-                <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex-1 flex flex-col justify-center">
+                <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center">
                     <div class="flex items-center gap-3 mb-3">
                         <span class="material-symbols-outlined text-primary">upload_file</span>
                         <h3 class="font-bold text-slate-800 text-2xl">Importar Dados</h3>
@@ -124,25 +126,25 @@
                             <%= request.getAttribute("mensagemSucesso") %>
                         </div>
                     <% } %>
-                    <form action="upload-arquivo" method="post" enctype="multipart/form-data" class="flex flex-col flex-grow">
-                        <input type="hidden" name="modo" value="importar"> 
-                        <label class="border-2 border-dashed border-slate-300 rounded-lg p-4 flex flex-col items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer group flex-grow">
-                            <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-2xl">cloud_upload</span>
-                            <span class="text-[10px] font-medium text-slate-600 text-center">Selecionar arquivo CSV</span>
-                            <input type="file" name="arquivoCsv" accept=".csv" class="hidden" onchange="this.form.submit()">
-                        </label>
-                    </form>
+                    <form action="upload-arquivo" method="post" enctype="multipart/form-data" class="flex flex-col">
+                            <input type="hidden" name="modo" value="importar">
+                            <label class="border-2 border-dashed border-slate-300 rounded-lg p-4 flex flex-col items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer group">
+                                <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-2xl">cloud_upload</span>
+                                <span class="text-[10px] font-medium text-slate-600 text-center">Selecionar arquivo CSV</span>
+                                <input type="file" name="arquivoCsv" accept=".csv" class="hidden" onchange="this.form.submit()">
+                            </label>
+                        </form>
                 </section>
 
-                <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex-1 flex flex-col">
+                <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-4 border-b border-slate-200 flex items-center justify-between">
                         <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-xl">history</span>
                             Últimas Entradas
                         </h3>
                     </div>
-                    <div class="overflow-x-auto flex-grow">
-                        <table class="w-full text-left">
+                    <div class="max-h-[400px] overflow-y-auto">
+                            <table class="w-full text-left">
                             <thead class="bg-slate-50 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                                 <tr>
                                     <th class="px-6 py-3">Placa</th>
