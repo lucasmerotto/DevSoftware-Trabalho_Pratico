@@ -158,7 +158,7 @@
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="px-6 py-3">
                                         <span class="bg-slate-100 text-slate-800 px-2 py-0.5 rounded font-mono text-xs border border-slate-200">
-                                            <%= v.getPlaca() %> </span>
+                                            <%= v.getTextoPlaca() %> </span>
                                     </td>
                                     <td class="px-6 py-3">
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800">

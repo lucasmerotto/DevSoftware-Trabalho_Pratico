@@ -1,6 +1,7 @@
 package br.edu.ufrgs.controller;
 import br.edu.ufrgs.data.EstacionamentoRepository;
 import br.edu.ufrgs.data.HistoricoRepository;
+import br.edu.ufrgs.model.Veiculo;
 import br.edu.ufrgs.util.CsvUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -12,6 +13,7 @@ import jakarta.servlet.http.Part;
 import tech.tablesaw.api.Table;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 
 @MultipartConfig
@@ -36,6 +38,17 @@ public class UploadArquivoServlet extends HttpServlet {
             Table tabelaDados = CsvUtil.ArquivoParaTabela(fluxoArquivo);
             estacionamentoRepo.carregarEstacionamento(tabelaDados);
             historicoRepo.limparHistorico();
+
+            List<Veiculo> veiculosAtualizados = estacionamentoRepo.listarVeiculos();
+
+            int totalOcupados = veiculosAtualizados.size();
+            double percentualOcupacao = (totalOcupados / 200.0) * 100;
+
+            // Injeta os atributos que os cards do JSP precisam para renderizar o painel e os gráficos
+            request.setAttribute("lista_veiculos", veiculosAtualizados);
+            request.setAttribute("ocupados", totalOcupados);
+            request.setAttribute("percentual", percentualOcupacao);
+
 
             request.setAttribute("mensagemSucesso", "Estacionamento carregado com sucesso");
         } catch (RuntimeException e) {
