@@ -19,11 +19,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import java.util.List;
 
-//placa texto, tipo veiculo texto, descricao; 
-//input --> request
-//resposta --> response
-//troca de pagina --> dispatcher
-
 import java.time.LocalDateTime;
 
 public class EntradaVeiculoServletTest {
