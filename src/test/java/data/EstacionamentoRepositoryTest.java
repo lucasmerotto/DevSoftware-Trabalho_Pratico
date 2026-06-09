@@ -84,6 +84,18 @@ public class EstacionamentoRepositoryTest {
 
         assertEquals(0, repositorio.getNumeroVeiculos(), "Não deve registrar quando a placa é nula");
     }
+    @Test
+    void testRegistrarEntradaComPlacaRepetida() {
+        // Veiculo sem placa
+        Veiculo carroOriginal = new Veiculo(new Placa("ABC-1234"), TipoVeiculo.CARRO, LocalDateTime.now(), "");
+        Veiculo carroPlacaRepetida = new Veiculo(new Placa("ABC-1234"), TipoVeiculo.MOTO, LocalDateTime.now(), "");
+        // Act
+        repositorio.registrarEntrada(carroOriginal);
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> {
+            repositorio.registrarEntrada(carroPlacaRepetida);
+        });
+        assertEquals(1, repositorio.getNumeroVeiculos(), "O tamanho do mapa deve continuar sendo 1.");
+    }
 
     @Test
     void testBuscarPorPlacaInexistente() {

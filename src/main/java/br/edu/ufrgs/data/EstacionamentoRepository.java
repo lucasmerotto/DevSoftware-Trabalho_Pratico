@@ -38,8 +38,9 @@ public class EstacionamentoRepository {
     public void registrarEntrada(Veiculo veiculo) {
         if (veiculo == null || veiculo.getPlaca() == null || veiculo.getTextoPlaca() == null)
             return;
-
         String chavePlaca = veiculo.getTextoPlaca();
+        if (patio.containsKey(chavePlaca))
+            throw new IllegalArgumentException("Já existe um veículo com eta plana no pátio");
         this.patio.put(chavePlaca, veiculo);
     }
 
