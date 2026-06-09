@@ -194,7 +194,7 @@
                         </div>
                     </div>
 
-                    <form action="processa" method="post" class="space-y-8">
+                    <form action="entrada-veiculo" method="post" class="space-y-8">
                         <input type="hidden" name="modo" value="entrada"> 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
 
