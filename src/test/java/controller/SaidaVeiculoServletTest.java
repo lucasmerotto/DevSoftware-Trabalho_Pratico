@@ -38,7 +38,7 @@ public class SaidaVeiculoServletTest {
         when(requestMock.getRequestDispatcher("index.jsp")).thenReturn(dispatcherMock);
 
         repositorio = EstacionamentoRepository.getInstancia();
-        repositorio.listarVeiculos().clear(); 
+        repositorio.limparEstacionamento();
     }
 
     // teste com placa válida e horário em branco

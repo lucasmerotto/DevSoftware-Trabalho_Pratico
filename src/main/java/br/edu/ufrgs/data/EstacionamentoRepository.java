@@ -40,7 +40,7 @@ public class EstacionamentoRepository {
             return;
         String chavePlaca = veiculo.getTextoPlaca();
         if (patio.containsKey(chavePlaca))
-            throw new IllegalArgumentException("Já existe um veículo com eta plana no pátio");
+            throw new IllegalArgumentException("Já existe um veículo com esta placa no pátio");
         this.patio.put(chavePlaca, veiculo);
     }
 
