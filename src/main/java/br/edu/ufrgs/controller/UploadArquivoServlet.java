@@ -26,7 +26,7 @@ import java.util.List;
  * 5) Atualiza as informações no painel principal
  * 6) Retorna o usuário para a página principal
  * 
- * @athor Derick Schereder
+ * @author Derick Schereder
  */
 @MultipartConfig
 @WebServlet("/upload-arquivo")
