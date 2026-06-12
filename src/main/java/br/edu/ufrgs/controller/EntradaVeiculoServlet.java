@@ -17,18 +17,29 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
-//servlet responsavel por registrar entrada de veiculos no estacionamento por meio do seguinte fluxo:
-//1 - Recebe os dados do form de entrada
-//2 - Valida os parametros recebidos e os converte
-//3 - Delega a lógica de negócio pra GerenciaEntrada
-//4 - Atualiza os dados no painel principal
-//5 - Retorna o usuário pra pagina principal
+/**
+ * Servlet responsavel por registrar entrada de veiculos no estacionamento.
+ * 
+ * Fluxo de execução:
+ * 1) Recebe os dados do form de entrada
+ * 2) Valida os parâmetros recebidos e os converte para o padrão do projeto
+ * 3) Delega a lógica de negócio para o GerenciaEntrada
+ * 4) Atualiza os dados no painel principal
+ * 5) Retorna o usuário para a página principal
+ * 
+ * @author Manuela Dalmonte
+ */
 
 @WebServlet("/entrada-veiculo")
 public class EntradaVeiculoServlet extends HttpServlet{
     
     private GerenciaEntrada gerenciaEntrada;
 
+/**
+ * Faz a inicialização do servlet e cria a instância responsável pela lógica de entrada de veículos.
+ *
+ * @throws ServletException caso ocorra erro na inicialização
+ */
     @Override
     public void init() throws ServletException{
         EstacionamentoRepository estacionamentoRepo = EstacionamentoRepository.getInstancia();
@@ -36,6 +47,18 @@ public class EntradaVeiculoServlet extends HttpServlet{
         this.gerenciaEntrada = new GerenciaEntrada(estacionamentoRepo);
     }
 
+/**
+ * Faz o processamento da requisição de registro de entrada de um veículo no estacionamento.
+ *
+ * Recebe os dados do formulário, realiza as conversões
+ * necessárias para se adequar ao padrão do projeto, delega a validação 
+ * e o registro e atualiza as informações exibidas na página principal.
+ *
+ * @param request requisição HTTP contendo os dados do formulário
+ * @param response resposta HTTP enviada ao cliente
+ * @throws ServletException caso ocorra erro interno do servlet
+ * @throws IOException caso ocorra erro de entrada ou saída
+ */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException{

@@ -17,12 +17,28 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
-
+/**
+ * Servlet responsável por registrar a saída de um veículo do estacionamento.
+ * 
+ * Fluxo:
+ * 1) Pega os dados enviados pelo formulário
+ * 2) Valida e trata os dados da placa e horário de saída
+ * 3) Delega o processamento da saída para o gerenciadorTicket
+ * 4) Atualiza os dados exibidos no painel principal
+ * 5) Retorna o usuário para a página principal
+ * 
+ * @author Deborah Ferreira 
+ */
 @WebServlet("/saida-veiculo") 
 public class SaidaVeiculoServlet extends HttpServlet {
 
     private GerenciadorTicket gerenciadorTicket;
 
+/**
+ * Inicializa o servlet e cria as dependências necessárias para o processamento das saídas.
+ * 
+ * @throws ServletException caso ocorra algum erro na inicialização do servlet
+ */
     @Override
     public void init() throws ServletException {
         // inicializa as dependências pegando as instâncias dos repositórios Singletons
@@ -33,6 +49,20 @@ public class SaidaVeiculoServlet extends HttpServlet {
         this.gerenciadorTicket = new GerenciadorTicket(estacionamentoRepo, historicoRepo);
     }
 
+/**
+ * Processa a solicitação de saída do veículo.
+ * 
+ * Recebe os dados enviados pelo form, valida e trata a placa e o horário de saída,
+ * registra a saída por meio do gerenciadorTicket e atualiza as informações
+ * no painel principal.
+ * 
+ * Caso o horário não seja informado, usa o momento atual como horário da saída.
+ * 
+ * @param request requisição HTTP com os dados do formulário
+ * @param response resposta HTTP para encaminhar o usuário para a página principal
+ * @throws ServletException caso ocorra erro no servlet
+ * @throws IOException caso ocorra erro de entrada ou saída
+ */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
