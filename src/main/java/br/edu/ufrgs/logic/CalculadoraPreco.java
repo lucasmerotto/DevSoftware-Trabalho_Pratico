@@ -15,7 +15,7 @@ package br.edu.ufrgs.logic;
 
 public class CalculadoraPreco {
     
-    // Define as constantes financeiras de precificação em reais (float)
+    // Define as constantes de precificação em reais (float)
     private static final float VALOR_HORA_INICIAL = 10.0f;
     private static final float VALOR_HORA_EXTRA = 2.0f;
 
